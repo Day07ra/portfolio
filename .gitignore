@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.Rhistory
+.DS_Store
+Thumbs.db
+projects_inbox/processed/
