@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rahma Aulia Azzahra Laeho — Data Science &amp; AI Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio & CV of Rahma Aulia Azzahra Laeho, Data Science student (GPA 4.00) at Universitas Teknologi Yogyakarta specializing in data analysis, predictive modeling, relational databases, and event leadership."
+  />
+  <!-- Inline SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090e'/%3E%3Cpath d='M20 46V18H34C40 18 44 21.5 44 26.5C44 31.2 40.5 34.5 35 35L45 46M20 35H34' stroke='%2338bdf8' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='44' cy='26.5' r='3' fill='%23818cf8'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background Ambient Glow & Neural Canvas -->
+  <canvas id="neural-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow ambient-glow--top" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--mid" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#top" class="brand" aria-label="Rahma Portfolio Home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <circle cx="6" cy="6" r="2.2" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="18" cy="6" r="2.2" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="12" cy="18" r="2.2" stroke="currentColor" stroke-width="1.8" />
+            <path d="M7.8 7.5L11 16M16.2 7.5L13 16M8.2 6H15.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand__text">rahma<span class="accent">.ds</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#stack">Skills</a>
+        <a href="#experience">CV &amp; Experience</a>
+        <a href="#writing">Reports</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <button class="btn btn--ghost btn--sm" id="copy-email-nav" type="button" title="Copy email address">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Open to Internships</span>
+        </button>
+        <a href="#contact" class="btn btn--primary btn--sm">Let's Talk</a>
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#stack">Skills</a>
+      <a href="#experience">CV &amp; Experience</a>
+      <a href="#writing">Reports</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero section">
+      <div class="container hero__grid">
+        <div class="hero__content reveal">
+          <div class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>S1 Sains Data &middot; UTY &middot; GPA 4.00</span>
+          </div>
+
+          <h1 class="hero__title">
+            Turning <span class="gradient-text">complex data</span> into reliable models &amp; decisions.
+          </h1>
+
+          <p class="hero__subtitle">
+            I'm <strong>Rahma Aulia Azzahra Laeho</strong>, a 3rd-semester Data Science student at
+            Universitas Teknologi Yogyakarta (GPA 4.00) with organizational &amp; event leadership experience since 2020.
+            I build ML &amp; EDA pipelines, time-series audits, relational databases, and graph decision systems.
+          </p>
+
+          <div class="hero__cta">
+            <a href="#projects" class="btn btn--primary">
+              <span>Explore Projects</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+            <button class="btn btn--secondary" id="copy-email-hero" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span>rahmaaulia.laeho@gmail.com</span>
+            </button>
+          </div>
+
+          <div class="hero__metrics" aria-label="Key Academic & Project Metrics">
+            <div class="metric-pill">
+              <span class="metric-pill__val">4.00</span>
+              <span class="metric-pill__label">GPA &middot; S1 Sains Data UTY</span>
+            </div>
+            <div class="metric-pill">
+              <span class="metric-pill__val">12</span>
+              <span class="metric-pill__label">Data, AI &amp; Systems Projects</span>
+            </div>
+            <div class="metric-pill">
+              <span class="metric-pill__val">700+</span>
+              <span class="metric-pill__label">Event Scale Led Since 2020</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Model Telemetry Widget -->
+        <aside class="hero__panel reveal" aria-label="Interactive Project Benchmark Preview">
+          <div class="telemetry-card glass-card">
+            <div class="telemetry-card__header">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="mono telemetry-card__title">project_benchmarks.py</span>
+              <span class="badge badge--green">VERIFIED</span>
+            </div>
+
+            <div class="telemetry-tabs" role="tablist" aria-label="Project benchmark views">
+              <button class="telemetry-tab is-active" role="tab" aria-selected="true" data-pipeline="mpg" type="button">
+                Auto MPG RF
+              </button>
+              <button class="telemetry-tab" role="tab" aria-selected="false" data-pipeline="ts" type="button">
+                Server TS
+              </button>
+              <button class="telemetry-tab" role="tab" aria-selected="false" data-pipeline="sigi" type="button">
+                Sigi Graph
+              </button>
+            </div>
+
+            <div class="telemetry-body" id="telemetry-body">
+              <!-- Populated & updated dynamically by script.js -->
+            </div>
+
+            <div class="telemetry-chart">
+              <div class="telemetry-chart__head">
+                <span class="mono">Model / Pipeline Benchmark</span>
+                <span class="mono accent" id="telemetry-gain">R&sup2; 0.8959 vs 0.8418 OLS</span>
+              </div>
+              <svg id="telemetry-sparkline" viewBox="0 0 360 88" class="sparkline-svg" aria-label="Benchmark metric trend"></svg>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About & Achievements Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow mono">01 // ABOUT &amp; ACHIEVEMENTS</span>
+          <h2>Analytical precision paired with hands-on leadership.</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="glass-card about-bio reveal">
+            <p>
+              I'm <strong>Rahma Aulia Azzahra Laeho</strong>, a 3rd-semester <strong>Data Science (S1 Sains Data)</strong>
+              student at <strong>Universitas Teknologi Yogyakarta</strong> (GPA <strong>4.00</strong>). Alongside technical coursework in
+              Python, R, statistical inference, exploratory modeling, and database systems, I bring over five years of
+              organizational and committee experience since 2020—leading operations, administration, and rundowns for
+              events ranging from 100 to 700+ participants.
+            </p>
+            <p>
+              My technical work spans <strong>Scikit-learn &amp; Statsmodels</strong> regression pipelines,
+              <strong>time-series anomaly detection</strong>, <strong>CNN &amp; cosine-similarity database architectures</strong>,
+              and <strong>Python &amp; C</strong> implementations of weighted graphs, N-ary trees, and double linked lists.
+            </p>
+
+            <div class="about-highlights">
+              <div class="highlight-item">
+                <span class="highlight-item__icon mono">01</span>
+                <div>
+                  <h3>2nd Place Biology — OCI-BI</h3>
+                  <p>Olimpiade Cerdas IPA &amp; Bahasa Indonesia by Yandiknas (April 2024).</p>
+                </div>
+              </div>
+              <div class="highlight-item">
+                <span class="highlight-item__icon mono">02</span>
+                <div>
+                  <h3>OSN-K Math &amp; Ranking Satu</h3>
+                  <p>OSN-K Mathematics Participant (Mar 2024) &amp; 1st Place Ranking Satu Parigi Moutong (2023).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card about-profile reveal">
+            <div class="profile-photo-frame" id="profile-photo-frame">
+              <img
+                id="profile-photo-img"
+                class="profile-photo-img"
+                src="assets/profile.jpg"
+                alt="Rahma Aulia Azzahra Laeho"
+                hidden
+              />
+              <div class="profile-photo-placeholder" id="profile-photo-placeholder">
+                <div class="profile-photo-icon" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                    <circle cx="12" cy="13" r="4" />
+                  </svg>
+                </div>
+                <span class="profile-photo-label">Photo Space (4:3)</span>
+                <span class="profile-photo-hint mono">assets/profile.jpg</span>
+              </div>
+              <div class="profile-photo-actions">
+                <label class="photo-upload-btn" for="profile-photo-input">
+                  Choose Photo
+                </label>
+                <input type="file" id="profile-photo-input" accept="image/*" hidden />
+                <button type="button" class="photo-reset-btn" id="profile-photo-reset" hidden>
+                  Reset
+                </button>
+              </div>
+            </div>
+
+            <div class="profile-meta">
+              <div>
+                <h3 class="profile-name">Rahma Aulia Azzahra Laeho</h3>
+                <p class="profile-role mono">S1 Sains Data &middot; UTY (GPA 4.00)</p>
+              </div>
+            </div>
+
+            <dl class="spec-list">
+              <div>
+                <dt>Location</dt>
+                <dd>Sleman, DI Yogyakarta 55285</dd>
+              </div>
+              <div>
+                <dt>University</dt>
+                <dd>Universitas Teknologi Yogyakarta</dd>
+              </div>
+              <div>
+                <dt>Languages</dt>
+                <dd>Indonesian (Native), English (Intermediate)</dd>
+              </div>
+              <div>
+                <dt>Tech Stack</dt>
+                <dd>Python, R, SQL/MySQL, C</dd>
+              </div>
+            </dl>
+
+            <div class="profile-links">
+              <a href="https://github.com/Day07ra" target="_blank" rel="noopener noreferrer" class="social-pill">GitHub</a>
+              <a href="https://www.linkedin.com/in/rahmaaulia-laeho" target="_blank" rel="noopener noreferrer" class="social-pill">LinkedIn</a>
+              <a href="mailto:rahmaaulia.laeho@gmail.com" class="social-pill">Email</a>
+              <a href="tel:+6285277796082" class="social-pill">+62 852-7779-6082</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <span class="section-eyebrow mono">02 // SELECTED WORK</span>
+            <h2>Academic, Data &amp; Community Projects</h2>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter projects by domain">
+            <button class="filter-btn is-active" data-filter="all" type="button">All</button>
+            <button class="filter-btn" data-filter="ml" type="button">ML &amp; Modeling</button>
+            <button class="filter-btn" data-filter="eda" type="button">EDA &amp; Civic</button>
+            <button class="filter-btn" data-filter="algo" type="button">Algorithms &amp; Systems</button>
+            <button class="filter-btn" data-filter="db" type="button">Databases &amp; Viz</button>
+          </div>
+        </div>
+
+        <div class="import-dropzone reveal" id="project-dropzone" role="region" aria-label="Auto-add project file">
+          <div class="import-dropzone__info">
+            <div class="import-dropzone__icon mono" aria-hidden="true">+</div>
+            <div>
+              <strong>Drop Project File — Auto-Add &amp; Build PPT Slides</strong>
+              <p class="import-dropzone__hint">
+                Drag &amp; drop or choose <code>.pdf</code>, <code>.docx</code>, <code>.pptx</code>, <code>.csv</code>, <code>.ipynb</code>, <code>.py</code>, <code>.md</code>, or <code>.txt</code>.
+                Title, category, metrics, tags, chart &amp; slides generate automatically — no code or extra notes needed.
+              </p>
+              <span class="import-status mono" id="import-status" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="import-dropzone__actions">
+            <label class="btn btn--secondary import-btn" for="project-import-input">
+              <span>Choose File(s)</span>
+            </label>
+            <input
+              id="project-import-input"
+              type="file"
+              multiple
+              accept=".pdf,.docx,.pptx,.txt,.md,.csv,.json,.py,.ipynb"
+              hidden
+            />
+            <button class="photo-reset-btn" id="clear-imported-btn" type="button" hidden>
+              Clear Added
+            </button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Rendered cleanly via script.js so data & modals stay in sync -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical & Leadership Skills Section -->
+    <section id="stack" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow mono">03 // SKILLS &amp; TOOLING</span>
+          <h2>Technical Stack &amp; Operational Strengths</h2>
+        </div>
+
+        <div class="stack-grid">
+          <article class="glass-card stack-card reveal">
+            <div class="stack-card__head">
+              <span class="stack-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                </svg>
+              </span>
+              <h3>Data Science, ML &amp; Statistics</h3>
+            </div>
+            <p class="stack-card__desc">Exploratory analysis, predictive modeling, hypothesis testing, and visual storytelling.</p>
+            <div class="tag-cloud">
+              <span class="tag">Python</span>
+              <span class="tag">R</span>
+              <span class="tag">Pandas &amp; NumPy</span>
+              <span class="tag">Scikit-learn</span>
+              <span class="tag">Statsmodels (OLS)</span>
+              <span class="tag">Matplotlib &amp; Seaborn</span>
+              <span class="tag">Shapiro-Wilk / ANOVA</span>
+            </div>
+          </article>
+
+          <article class="glass-card stack-card reveal">
+            <div class="stack-card__head">
+              <span class="stack-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                </svg>
+              </span>
+              <h3>Databases &amp; Algorithms</h3>
+            </div>
+            <p class="stack-card__desc">Normalized ERD design, SQL DDL/DML, custom data structures, and C/Python systems.</p>
+            <div class="tag-cloud">
+              <span class="tag">MySQL</span>
+              <span class="tag">ERD Modeling</span>
+              <span class="tag">DDL / DML</span>
+              <span class="tag">Dijkstra &amp; Graphs</span>
+              <span class="tag">N-ary Trees</span>
+              <span class="tag">Double Linked List</span>
+              <span class="tag">C Language</span>
+            </div>
+          </article>
+
+          <article class="glass-card stack-card reveal">
+            <div class="stack-card__head">
+              <span class="stack-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="2" y="3" width="20" height="14" rx="2" />
+                  <path d="M8 21h8M12 17v4" />
+                </svg>
+              </span>
+              <h3>Operations, Docs &amp; Finance</h3>
+            </div>
+            <p class="stack-card__desc">Structured administration, proposals, minutes, budgeting, and productivity suites.</p>
+            <div class="tag-cloud">
+              <span class="tag">Google Workspace</span>
+              <span class="tag">Microsoft Office</span>
+              <span class="tag">Proposals &amp; Reports</span>
+              <span class="tag">Budgeting &amp; Cashflow</span>
+              <span class="tag">Meeting Minutes</span>
+              <span class="tag">Document Archiving</span>
+            </div>
+          </article>
+
+          <article class="glass-card stack-card reveal">
+            <div class="stack-card__head">
+              <span class="stack-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </span>
+              <h3>Event &amp; Team Leadership</h3>
+            </div>
+            <p class="stack-card__desc">Coordinating 300–700+ participant programs, liaison duties, and cross-team workflows.</p>
+            <div class="tag-cloud">
+              <span class="tag">Event Rundowns</span>
+              <span class="tag">Liaison Officer</span>
+              <span class="tag">Cross-Division Sync</span>
+              <span class="tag">Team Leadership</span>
+              <span class="tag">Time Management</span>
+              <span class="tag">Attention to Detail</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CV: Education, Committee & Organizational Experience -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow mono">04 // CURRICULUM VITAE</span>
+          <h2>Education, Committee &amp; Organizational Experience</h2>
+        </div>
+
+        <div class="cv-grid">
+          <!-- Education & Organizations Column -->
+          <div class="timeline">
+            <article class="timeline-item reveal">
+              <div class="timeline-marker timeline-marker--edu" aria-hidden="true"></div>
+              <div class="glass-card timeline-card">
+                <div class="timeline-card__top">
+                  <div>
+                    <h3>S1 Sains Data (Bachelor of Data Science)</h3>
+                    <p class="timeline-org">Universitas Teknologi Yogyakarta &middot; Semester 3</p>
+                  </div>
+                  <span class="mono timeline-date">2025 — Present</span>
+                </div>
+                <ul class="timeline-list">
+                  <li><strong>GPA 4.00 / 4.00</strong> — Coursework in Exploratory Data Analysis, Inferential Statistics, Data Structures &amp; Algorithms, Database Systems, and Data Visualization.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="timeline-item reveal">
+              <div class="timeline-marker timeline-marker--edu" aria-hidden="true"></div>
+              <div class="glass-card timeline-card">
+                <div class="timeline-card__top">
+                  <div>
+                    <h3>SMA Negeri 1 Parigi — MIPA (Mathematics &amp; Natural Sciences)</h3>
+                    <p class="timeline-org">Matematika dan Ilmu Pengetahuan Alam &middot; Parigi Moutong, Central Sulawesi</p>
+                  </div>
+                  <span class="mono timeline-date">2022 — 2025</span>
+                </div>
+                <ul class="timeline-list">
+                  <li>Graduated with an average diploma score of <strong>87.59</strong>; active in OSN-K Math, OCI-BI Biology (2nd Place), OSIS, PMR, and PIK-R Melati.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="timeline-item reveal">
+              <div class="timeline-marker" aria-hidden="true"></div>
+              <div class="glass-card timeline-card">
+                <div class="timeline-card__top">
+                  <div>
+                    <h3>Organizational Leadership</h3>
+                    <p class="timeline-org">OSIS, PIK-R Melati &amp; PMR &middot; Parigi</p>
+                  </div>
+                  <span class="mono timeline-date">2020 — 2025</span>
+                </div>
+                <ul class="timeline-list">
+                  <li><strong>Secretary I, OSIS SMA Negeri 1 Parigi (2024–2025):</strong> Managed correspondence, document archiving, meeting minutes, annual work programs, proposals, reports, and new officer selection.</li>
+                  <li><strong>Sub-Sekbid PKR Member, OSIS SMAN 1 Parigi (2023–2024):</strong> Planned and monitored internal academic competitions and extracurricular programs with periodic achievement reports.</li>
+                  <li><strong>Member, PMR SMAN 1 Parigi (2022–2024):</strong> Supported humanitarian initiatives, school health duty, and medical aid at school events.</li>
+                  <li><strong>Treasurer II, PIK-R Melati SMAN 1 Parigi (2022–2023):</strong> Recorded operational cashflows, monthly financial reports, and transaction verification.</li>
+                  <li><strong>Vice Chairperson, OSIS SMP Negeri 1 Parigi (2020–2021):</strong> Coordinated division heads and represented the chair in internal/external meetings.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <!-- Committee & Event Experience Column -->
+          <div class="timeline">
+            <article class="timeline-item reveal">
+              <div class="timeline-marker" aria-hidden="true"></div>
+              <div class="glass-card timeline-card">
+                <div class="timeline-card__top">
+                  <div>
+                    <h3>Liaison Officer — Konser Metamorphe</h3>
+                    <p class="timeline-org">UKM PSM Narangwungngi Dasandriya &middot; UTY</p>
+                  </div>
+                  <span class="mono timeline-date">Jun 2026</span>
+                </div>
+                <ul class="timeline-list">
+                  <li>Guided <strong>200+</strong> concert attendees to assigned seating and coordinated across committee divisions throughout the event.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="timeline-item reveal">
+              <div class="timeline-marker" aria-hidden="true"></div>
+              <div class="glass-card timeline-card">
+                <div class="timeline-card__top">
+                  <div>
+                    <h3>Admin, Evaluator &amp; Tech Ops — MAN 2 Yogyakarta Outreach</h3>
+                    <p class="timeline-org">Pancasila Class Socialization Project (7-person team)</p>
+                  </div>
+                  <span class="mono timeline-date">May 2026</span>
+                </div>
+                <ul class="timeline-list">
+                  <li>Drafted proposals, formal school permits, and event rundowns; designed pre-test &amp; post-test evaluation instruments and analyzed results from <strong>29</strong> participating students.</li>
+                  <li>Operated AV/projector presentation systems and co-authored the final socialization report.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="timeline-item reveal">
+              <div class="timeline-marker" aria-hidden="true"></div>
+              <div class="glass-card timeline-card">
+                <div class="timeline-card__top">
+                  <div>
+                    <h3>Major School Events &amp; Committee Leadership</h3>
+                    <p class="timeline-org">SMA Negeri 1 Parigi (100 to 700+ Participants)</p>
+                  </div>
+                  <span class="mono timeline-date">2022 — 2024</span>
+                </div>
+                <ul class="timeline-list">
+                  <li><strong>Secretary — HUT SMANSAPAR ke-60 (Sep 2024):</strong> Managed correspondence, documentation, and rundowns for <strong>700+</strong> students, teachers, and staff.</li>
+                  <li><strong>Secretary — MPLS (Jul 2024):</strong> Designed end-to-end onboarding rundowns for <strong>300+</strong> incoming students.</li>
+                  <li><strong>EO &amp; Liaison Officer — Prom Night Archive24 (Mar 2024):</strong> Welcomed guests and coordinated flow with MC and school for <strong>300+</strong> seniors.</li>
+                  <li><strong>Secretary — LDKS OSIS (Dec 2023) &amp; Sport and Art Fest (Jun 2023):</strong> Handled proposals, minutes, and rundowns for 50+ core participants impacting 400+ students.</li>
+                  <li><strong>Treasurer — Demo Ekstrakurikuler &amp; Bazar (Sep 2023):</strong> Managed budgets for 300+ participants (600+ students, 200+ bazaar visitors).</li>
+                  <li><strong>Chairperson — Bazar PMR (Oct 2022):</strong> Led committee end-to-end for a 100+ visitor bazaar.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reports & Technical Notes -->
+    <section id="writing" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow mono">05 // TECHNICAL REPORTS</span>
+          <h2>Practicum Labs &amp; Research Notes</h2>
+        </div>
+
+        <div class="writing-grid" id="writing-grid">
+          <!-- Rendered cleanly via script.js with interactive reader modal -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="glass-card contact-box reveal">
+          <div class="contact-box__info">
+            <span class="section-eyebrow mono">06 // GET IN TOUCH</span>
+            <h2>Open to collaborations &amp; Data Science internships.</h2>
+            <p>
+              Based in Sleman, DI Yogyakarta. Available for Data Science, Analytics,
+              or Technical Operations internships and collaborative research projects.
+            </p>
+
+            <div class="contact-methods">
+              <button class="contact-chip" id="copy-email-contact" type="button">
+                <span class="mono">Email:</span>
+                <strong>rahmaaulia.laeho@gmail.com</strong>
+                <span class="copy-hint mono">Copy</span>
+              </button>
+              <a href="tel:+6285277796082" class="contact-chip">
+                <span class="mono">Phone:</span>
+                <strong>+62 852-7779-6082</strong>
+                <span class="copy-hint mono">Call</span>
+              </a>
+              <a href="https://github.com/Day07ra" target="_blank" rel="noopener noreferrer" class="contact-chip">
+                <span class="mono">GitHub:</span>
+                <strong>@Day07ra</strong>
+                <span class="copy-hint mono">&rarr;</span>
+              </a>
+              <a href="https://www.linkedin.com/in/rahmaaulia-laeho" target="_blank" rel="noopener noreferrer" class="contact-chip">
+                <span class="mono">LinkedIn:</span>
+                <strong>/in/rahmaaulia-laeho</strong>
+                <span class="copy-hint mono">&rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="form-row">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your Name" required />
+            </div>
+            <div class="form-row">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@company.com" required />
+            </div>
+            <div class="form-row">
+              <label for="message">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                placeholder="Share a project, internship opportunity, or question..."
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="btn btn--primary btn--full">
+              <span>Send Message</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+              </svg>
+            </button>
+            <p class="form-status mono" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="mono">&copy; <span id="year"></span> Rahma Aulia Azzahra Laeho &middot; S1 Sains Data UTY</p>
+      <a href="#top" class="mono footer__top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Case Study / Article Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div
+      class="modal glass-card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="modal__header">
+        <span class="badge" id="modal-badge">CASE STUDY</span>
+        <button class="modal__close" id="modal-close" type="button" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <h2 id="modal-title" class="modal__title"></h2>
+      <div id="modal-body" class="modal__body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast mono" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script defer src="custom_projects.js"></script>
+  <script defer src="script.js"></script>
+</body>
+</html>
